@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAINFORGE — forge a chain of words against the clock</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- HOW TO PLAY -->
+  <section id="screen-howto" class="screen">
+    <h1 class="logo">CHAIN<span>FORGE</span></h1>
+    <p class="tagline">Forge a chain of words against the clock. Every word you play must start with the last letter of the word before it.</p>
+
+    <div class="panel rules">
+      <h2>How to play</h2>
+      <ol>
+        <li>The forge gives you a <b>start word</b>. Type a real English word that <b>begins with its last letter</b>, then press <b>Enter</b> (or click <b>Forge</b>).</li>
+        <li>Each good word <b>adds 2 seconds</b> and scores its length × your <b>combo</b>. The combo grows with every good word in a row, up to ×5.</li>
+        <li>A wrong word — not a word, wrong first letter, or one you already used — <b>costs 2 seconds</b> and breaks your combo.</li>
+        <li>The round lasts <b>75 seconds</b>. When the fire dies, your chain is judged: score, longest word, best combo.</li>
+      </ol>
+    </div>
+
+    <div class="panel twist">
+      <h2>The twist: constraint cards</h2>
+      <p>Every turn the forge deals a <b>constraint card</b> — <i>6+ letters</i>, <i>contains K</i>, <i>no letter E</i>, <i>ends in a vowel</i>… Hit the card with your word for <b>+15 points and +3 seconds</b>. Cards are optional, but chasing them is how chains get long and scores get silly.</p>
+    </div>
+
+    <div class="panel controls">
+      <h2>Controls</h2>
+      <p><b>Type</b> a word · <b>Enter</b> or <b>Forge</b> button to play it · <b>Esc</b> clears the input. Mouse works for every button. No account, no network — just you and the dictionary.</p>
+    </div>
+
+    <button id="btn-start" class="big-btn">Light the forge</button>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">Combo</span><span id="hud-combo" class="hud-value">×1</span></div>
+      <div class="hud-box"><span class="hud-label">Words</span><span id="hud-words" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">Time</span><span id="hud-time" class="hud-value">1:15</span></div>
+    </header>
+    <div class="timer-track"><div id="timer-bar"></div></div>
+
+    <div id="constraint-card" class="card">
+      <span class="card-label">Constraint card · +15 pts, +3s</span>
+      <span id="constraint-text" class="card-text">—</span>
+    </div>
+
+    <div id="chain" class="chain" aria-label="Your word chain"></div>
+
+    <p class="prompt">Next word starts with <b id="next-letter">?</b></p>
+    <div class="input-row">
+      <input id="word-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="type a word…" maxlength="24">
+      <button id="btn-forge" class="big-btn">Forge</button>
+    </div>
+    <p id="feedback" class="feedback" role="status"></p>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen hidden">
+    <h1 class="logo small">The fire dies…</h1>
+    <p class="rank-title">Rank: <b id="end-rank">Spark</b></p>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Final score</span><span id="end-score" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Words forged</span><span id="end-words" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Longest word</span><span id="end-longest" class="stat-value">—</span></div>
+      <div class="stat"><span class="stat-label">Best combo</span><span id="end-combo" class="stat-value">×1</span></div>
+      <div class="stat"><span class="stat-label">Cards hit</span><span id="end-cards" class="stat-value">0</span></div>
+    </div>
+    <h2 class="recap-title">Your chain</h2>
+    <div id="end-chain" class="chain recap"></div>
+    <button id="btn-again" class="big-btn">Forge another chain</button>
+  </section>
+
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
