@@ -58,6 +58,41 @@ body {
 .timer-track { height: 12px; background: #0d0a08; border: 1px solid var(--panel-edge); border-radius: 6px; margin: 12px 0 16px; overflow: hidden; }
 #timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg, var(--ember), var(--amber)); transition: width .2s linear; }
 
+.quest {
+  background: linear-gradient(180deg, #3d2c14, #2e2118);
+  border: 2px solid var(--amber); border-radius: 12px;
+  padding: 12px 18px; text-align: center; margin-bottom: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.35);
+}
+.quest.ready {
+  border-color: #ffe08a;
+  box-shadow: 0 0 0 2px rgba(255,224,138,.55), 0 0 26px rgba(255,180,84,.55);
+}
+.quest-label { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.quest-word { display: block; font-size: 38px; font-weight: bold; letter-spacing: 4px; color: var(--amber); margin-top: 2px; text-shadow: 0 0 18px rgba(255,122,60,.45); }
+.quest-hint { display: block; font-size: 16px; color: var(--ink); margin-top: 2px; }
+.quest.ready .quest-hint { color: #ffe08a; font-weight: bold; }
+.quest-count { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
+
+.chain-wrap { position: relative; }
+.popup {
+  position: absolute; right: 6px; top: -14px; z-index: 3;
+  font-size: 26px; font-weight: bold; color: var(--good);
+  text-shadow: 0 2px 0 #000, 0 0 14px rgba(143,227,136,.5);
+  opacity: 0; pointer-events: none;
+}
+.popup.show { opacity: 1; }
+.popup.card { color: var(--amber); }
+.popup.quest { color: #ffe08a; font-size: 30px; }
+.popup.float { animation: floatUp 1.5s ease-out forwards; }
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(6px) scale(.9); }
+  25% { opacity: 1; transform: translateY(-4px) scale(1.12); }
+  100% { opacity: 0; transform: translateY(-26px) scale(1); }
+}
+/* Screenshot mode: hold the popup still so the still image shows it. */
+body.shot .popup.float { animation: none; opacity: 1; transform: translateY(-6px); }
+
 .card {
   background: var(--card); border: 2px dashed var(--ember); border-radius: 12px;
   padding: 12px 18px; text-align: center; margin-bottom: 18px;

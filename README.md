@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/iglurbae/makefun-word-game/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 [![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/iglurbae/makefun-word-game/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 
-CHAINFORGE: a word-chain game against the clock — every word starts with the last letter of the one before it, and rotating constraint cards (6+ letters, contains K, no letter E) pay bonus points and time. Static browser game with a 17k-word dictionary and WebAudio feedback, built for make.fun.
+CHAINFORGE: a word-chain game against the clock — every word starts with the last letter of the one before it. The forge always names a **quest word** to steer your chain toward (+50 pts, +8s, and each quest raises the forge heat so constraint cards pay more), rotating **constraint cards** (6+ letters, contains K, no letter E) pay bonus points and time, and the rare letters Q/Z/X/J are **ore** worth +5 pts each. Static browser game with a 17k-word dictionary and WebAudio feedback, built for make.fun.
 
 ## Run it
 

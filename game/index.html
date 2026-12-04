@@ -25,8 +25,9 @@
     </div>
 
     <div class="panel twist">
-      <h2>The twist: constraint cards</h2>
-      <p>Every turn the forge deals a <b>constraint card</b> — <i>6+ letters</i>, <i>contains K</i>, <i>no letter E</i>, <i>ends in a vowel</i>… Hit the card with your word for <b>+15 points and +3 seconds</b>. Cards are optional, but chasing them is how chains get long and scores get silly.</p>
+      <h2>The twist: quest words, constraint cards &amp; rare ore</h2>
+      <p>The forge always names a <b>quest word</b> — say <b>PIANO</b>. Steer your chain so it ends in <b>P</b>, then play PIANO itself for <b>+50 points and +8 seconds</b>. Every quest you complete raises the <b>forge heat</b>, and hotter forges pay more.</p>
+      <p>Every turn also deals a <b>constraint card</b> — <i>6+ letters</i>, <i>contains K</i>, <i>no letter E</i>, <i>ends in a vowel</i>… Hit it with your word for bonus points (they grow with the heat) and <b>+3 seconds</b>. And the rare letters <b>Q, Z, X, J</b> are <b>ore</b>: every one in your word is worth <b>+5 points</b>. Chasing quests, cards and ore is how chains get long and scores get silly.</p>
     </div>
 
     <div class="panel controls">
@@ -47,12 +48,22 @@
     </header>
     <div class="timer-track"><div id="timer-bar"></div></div>
 
+    <div id="quest-card" class="quest">
+      <span class="quest-label">⚒ Quest word · play it for +50 pts, +8s</span>
+      <span id="quest-word" class="quest-word">—</span>
+      <span id="quest-hint" class="quest-hint">—</span>
+      <span id="quest-count" class="quest-count">Quests done: 0 · Forge heat +0</span>
+    </div>
+
     <div id="constraint-card" class="card">
-      <span class="card-label">Constraint card · +15 pts, +3s</span>
+      <span class="card-label">Constraint card · <span id="constraint-reward">+15 pts, +3s</span></span>
       <span id="constraint-text" class="card-text">—</span>
     </div>
 
-    <div id="chain" class="chain" aria-label="Your word chain"></div>
+    <div class="chain-wrap">
+      <div id="popup" class="popup" aria-hidden="true"></div>
+      <div id="chain" class="chain" aria-label="Your word chain"></div>
+    </div>
 
     <p class="prompt">Next word starts with <b id="next-letter">?</b></p>
     <div class="input-row">
@@ -72,6 +83,9 @@
       <div class="stat"><span class="stat-label">Longest word</span><span id="end-longest" class="stat-value">—</span></div>
       <div class="stat"><span class="stat-label">Best combo</span><span id="end-combo" class="stat-value">×1</span></div>
       <div class="stat"><span class="stat-label">Cards hit</span><span id="end-cards" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Quests done</span><span id="end-quests" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Rare ore mined</span><span id="end-ore" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Best word</span><span id="end-bestword" class="stat-value">—</span></div>
     </div>
     <h2 class="recap-title">Your chain</h2>
     <div id="end-chain" class="chain recap"></div>

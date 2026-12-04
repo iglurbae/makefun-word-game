@@ -17,3 +17,23 @@ export function isWord(word) {
 export function randomStarter(rng) {
   return STARTERS[Math.floor(rng() * STARTERS.length)];
 }
+
+// Quest words: the forge names one of these as your target. They are common,
+// vivid words whose first letters are easy to steer a chain toward, and every
+// one of them is in the dictionary above.
+export const QUEST_WORDS = [
+  "piano", "tiger", "ocean", "jungle", "rocket", "velvet", "quartz", "puzzle",
+  "breeze", "harbor", "meadow", "falcon", "island", "jacket", "kettle", "ladder",
+  "magnet", "nectar", "pepper", "quiver", "ribbon", "saddle", "temple", "umbrella",
+  "valley", "yellow", "zephyr", "anchor", "basket", "candle", "dolphin", "engine",
+  "feather", "garden", "ivory", "jigsaw", "koala", "lemon", "marble", "needle",
+  "orange", "penguin", "quilt", "rainbow", "sunset", "turtle", "unicorn", "violin",
+  "wagon", "yogurt", "zebra", "jazz", "quiz", "vortex", "jinx", "quark", "jolt", "zeal",
+];
+
+// Deal a quest word that has not been used yet in this chain.
+export function randomQuest(rng, used) {
+  const open = QUEST_WORDS.filter((w) => !used.has(w));
+  const pool = open.length > 0 ? open : QUEST_WORDS;
+  return pool[Math.floor(rng() * pool.length)];
+}
