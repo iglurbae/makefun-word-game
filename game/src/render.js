@@ -72,6 +72,8 @@ export function renderPlay(state) {
   el("timer-bar").style.width = `${Math.min(100, (state.timeLeft / ROUND_SECONDS) * 100)}%`;
   el("constraint-text").textContent = state.constraint.label;
   el("constraint-reward").textContent = `+${cardPoints(state)} pts, +3s`;
+  el("constraint-icon").textContent = state.constraint.icon;
+  el("constraint-card").className = `card cat-${state.constraint.cat}`;
   el("next-letter").textContent = nextLetter(state).toUpperCase();
   renderQuest(state);
   renderChain(el("chain"), state.chain);

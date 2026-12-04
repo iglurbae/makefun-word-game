@@ -19,7 +19,7 @@ body {
   font-family: Georgia, "Times New Roman", serif;
   min-height: 100vh;
 }
-#app { max-width: 920px; margin: 0 auto; padding: 28px 20px 40px; }
+#app { max-width: 920px; margin: 0 auto; padding: 18px 20px 24px; }
 .hidden { display: none !important; }
 
 .logo {
@@ -94,13 +94,35 @@ body {
 body.shot .popup.float { animation: none; opacity: 1; transform: translateY(-6px); }
 
 .card {
-  background: var(--card); border: 2px dashed var(--ember); border-radius: 12px;
-  padding: 12px 18px; text-align: center; margin-bottom: 18px;
+  display: flex; align-items: center; gap: 16px;
+  background: var(--card); border: 3px solid var(--ember); border-radius: 12px;
+  padding: 10px 18px; margin-bottom: 14px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.35);
 }
+.card-icon {
+  flex: 0 0 auto; min-width: 76px; text-align: center;
+  font-size: 34px; font-weight: bold; letter-spacing: 1px;
+  color: #231407; background: var(--ember);
+  border-radius: 10px; padding: 8px 10px;
+  box-shadow: 0 3px 0 rgba(0,0,0,.45);
+}
+.card-body { flex: 1; text-align: left; }
 .card-label { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
-.card-text { display: block; font-size: 30px; font-weight: bold; color: var(--ink); margin-top: 2px; }
+.card-text { display: block; font-size: 32px; font-weight: bold; color: var(--ink); margin-top: 2px; }
+.card.cat-len { border-color: var(--amber); } .card.cat-len .card-icon { background: var(--amber); }
+.card.cat-has { border-color: #4fd8e8; } .card.cat-has .card-icon { background: #4fd8e8; }
+.card.cat-no { border-color: var(--bad); } .card.cat-no .card-icon { background: var(--bad); color: #2b0d0a; }
+.card.cat-end { border-color: var(--good); } .card.cat-end .card-icon { background: var(--good); color: #0f2b0d; }
+.card.cat-shape { border-color: #c99aff; } .card.cat-shape .card-icon { background: #c99aff; color: #24103d; }
 
-.chain { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 52px; margin: 10px 0 18px; }
+.rules-strip {
+  text-align: center; color: var(--muted); font-size: 15px; line-height: 1.45;
+  margin: 14px auto 0; max-width: 820px;
+  border-top: 1px solid var(--panel-edge); padding-top: 10px;
+}
+.rules-strip b { color: var(--amber); }
+
+.chain { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 52px; margin: 8px 0 12px; }
 .chain .tile {
   background: #3a2a1c; border: 1px solid var(--panel-edge); border-radius: 8px;
   padding: 8px 14px; font-size: 22px; font-weight: bold; letter-spacing: 1px;
