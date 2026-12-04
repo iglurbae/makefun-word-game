@@ -2,7 +2,7 @@
 // the HUD, the quest card (with a "ready" glow when the quest word can be
 // played), the constraint card, the chain tiles, floating score popups, and
 // the end-of-round verdict with quests, ore and best word.
-import { ROUND_SECONDS, cardPoints, longestWord, nextLetter, questReady, rankTitle } from "./state.js";
+import { RARE_LETTERS, ROUND_SECONDS, cardPoints, longestWord, nextLetter, questReady, rankTitle } from "./state.js";
 
 const el = (id) => document.getElementById(id);
 
@@ -12,10 +12,19 @@ export function showScreen(name) {
   }
 }
 
+// A chain tile shows the game's rules at a glance: the first letter is the
+// link from the previous word (amber), the last letter is the link to the
+// next one (ember), and any rare ore letters (Q/Z/X/J) glow gold.
 function tile(word, isLast) {
   const span = document.createElement("span");
   span.className = "tile" + (isLast ? " last" : "");
-  span.innerHTML = `<b>${word[0].toUpperCase()}</b>${word.slice(1)}`;
+  [...word].forEach((ch, i) => {
+    const letter = document.createElement(i === 0 ? "b" : "span");
+    if (i === word.length - 1 && word.length > 1) letter.className = "last-letter";
+    else if (i > 0 && RARE_LETTERS.includes(ch)) letter.className = "ore";
+    letter.textContent = i === 0 ? ch.toUpperCase() : ch;
+    span.appendChild(letter);
+  });
   return span;
 }
 

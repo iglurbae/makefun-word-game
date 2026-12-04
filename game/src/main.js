@@ -39,9 +39,10 @@ function handleSubmit(value) {
   const result = submitWord(state, value);
   if (result.ok) {
     if (result.cardHit || result.questHit) playBonus(); else playGood();
+    const seconds = 2 + (result.cardHit ? 3 : 0) + (result.questHit ? 8 : 0);
     renderFeedback(
       result.questHit || result.cardHit ? "bonus" : "good",
-      `${result.reason} +${result.points} pts`,
+      `${result.reason} +${result.points} pts · +${seconds}s`,
     );
   } else {
     playBad();
@@ -56,9 +57,10 @@ function handleSubmit(value) {
 }
 
 // Fixed, good-looking states for screenshots: real chains played through the
-// rules. The cover state: 11 words forged, combo ×5, quest PIANO completed on
-// the way, the last word (EMPTY) hitting the "no letter A" card, and a fresh
-// quest (YOGURT) ready to play — every system visible in one frame.
+// rules. The cover state: 10 words forged, combo ×5, quest PIANO completed on
+// the way, rare ore mined in NEXUS and SAXOPHONE, the last word (EMPTY)
+// hitting the "no letter A" card, and a fresh quest (YOGURT) ready to play —
+// every system visible in one frame.
 function demoCover(seed, ended) {
   const demo = createGame(seed);
   demo.chain = ["forge"];
@@ -74,7 +76,7 @@ function demoCover(seed, ended) {
   demo.quest = "piano";
   demo.timeLeft = 75;
   demo.over = false;
-  for (const word of ["elephant", "tiger", "rocket", "tulip", "piano", "ocean", "nectar", "ribbon", "needle", "engine"]) {
+  for (const word of ["elephant", "tiger", "rocket", "tulip", "piano", "ocean", "nexus", "saxophone", "engine"]) {
     submitWord(demo, word);
   }
   demo.constraint = CONSTRAINTS.find((c) => c.id === "noA");
@@ -121,7 +123,7 @@ function shotMode(params) {
     state = demoCover(seed, false);
     showScreen("play");
     renderPlay(state);
-    renderFeedback("bonus", `Constraint card hit! +${state.lastGain.points} pts`);
+    renderFeedback("bonus", `Constraint card hit! +${state.lastGain.points} pts · +5s`);
     document.getElementById("word-input").value = "yogurt";
   } else if (shot === "bad") {
     const { demo, result } = demoBad(seed);

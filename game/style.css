@@ -23,19 +23,26 @@ body {
 .hidden { display: none !important; }
 
 .logo {
-  font-size: 64px; letter-spacing: 4px; margin: 6px 0 4px; text-align: center;
+  font-size: 56px; letter-spacing: 4px; margin: 4px 0 4px; text-align: center;
   color: var(--ink); text-shadow: 0 2px 0 #000, 0 0 26px rgba(255,122,60,.35);
 }
 .logo span { color: var(--amber); }
 .logo.small { font-size: 40px; }
-.tagline { text-align: center; color: var(--muted); font-size: 19px; margin: 0 auto 22px; max-width: 640px; }
+.tagline { text-align: center; color: var(--muted); font-size: 18px; margin: 0 auto 16px; max-width: 640px; }
+
+/* Compact wordmark on the play screen, so the game names itself in play. */
+.brand {
+  text-align: center; font-size: 25px; font-weight: bold; letter-spacing: 5px;
+  margin: 0 0 10px; color: var(--ink); text-shadow: 0 2px 0 #000, 0 0 18px rgba(255,122,60,.35);
+}
+.brand span { color: var(--amber); }
 
 .panel {
   background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 12px;
-  padding: 16px 22px; margin: 14px 0;
+  padding: 13px 20px; margin: 12px 0;
 }
-.panel h2 { margin: 2px 0 10px; color: var(--amber); font-size: 22px; letter-spacing: 1px; }
-.panel p, .panel li { font-size: 17px; line-height: 1.5; }
+.panel h2 { margin: 2px 0 8px; color: var(--amber); font-size: 21px; letter-spacing: 1px; }
+.panel p, .panel li { font-size: 16px; line-height: 1.45; }
 .panel ol { margin: 6px 0 6px 20px; padding: 0; }
 .twist { border-color: var(--ember); box-shadow: 0 0 0 1px rgba(255,122,60,.25), 0 6px 24px rgba(0,0,0,.35); }
 
@@ -76,9 +83,12 @@ body {
 
 .chain-wrap { position: relative; }
 .popup {
-  position: absolute; right: 6px; top: -14px; z-index: 3;
-  font-size: 26px; font-weight: bold; color: var(--good);
+  position: absolute; right: 6px; top: -42px; z-index: 3;
+  font-size: 25px; font-weight: bold; color: var(--good);
+  background: rgba(13,10,8,.94); border: 2px solid var(--panel-edge);
+  border-radius: 999px; padding: 2px 14px;
   text-shadow: 0 2px 0 #000, 0 0 14px rgba(143,227,136,.5);
+  box-shadow: 0 6px 18px rgba(0,0,0,.5);
   opacity: 0; pointer-events: none;
 }
 .popup.show { opacity: 1; }
@@ -125,9 +135,11 @@ body.shot .popup.float { animation: none; opacity: 1; transform: translateY(-6px
 .chain { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 52px; margin: 8px 0 12px; }
 .chain .tile {
   background: #3a2a1c; border: 1px solid var(--panel-edge); border-radius: 8px;
-  padding: 8px 14px; font-size: 22px; font-weight: bold; letter-spacing: 1px;
+  padding: 9px 15px; font-size: 23px; font-weight: bold; letter-spacing: 1px;
 }
 .chain .tile b { color: var(--amber); }
+.chain .tile .last-letter { color: var(--ember); }
+.chain .tile .ore { color: #ffd76a; text-decoration: underline; text-decoration-color: var(--ember); text-underline-offset: 3px; }
 .chain .tile.last { border-color: var(--amber); box-shadow: 0 0 12px rgba(255,180,84,.35); }
 .chain .arrow { color: var(--ember); font-size: 20px; }
 .chain .empty { color: var(--muted); font-size: 17px; }
