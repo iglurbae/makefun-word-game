@@ -1,8 +1,10 @@
 // CHAINFORGE — entry for make.fun's "Build a Word Game People Want to Play" bounty.
 // The game lives in game/: a word-chain game where every word must start with the last
 // letter of the previous one, with rotating constraint cards (6+ letters, contains K,
-// no letter E…) worth bonus points and time. Pure static files (index.html, style.css,
-// ES modules under game/src/), a 17k-word dictionary, WebAudio feedback, no network.
+// no letter E…) worth bonus points and time, the next card always previewed, quest
+// words that raise the forge heat, rare-letter ore, and every score broken down in
+// the open. Pure static files (index.html, style.css, ES modules under game/src/),
+// a 17k-word dictionary, WebAudio feedback, no network.
 // This program hands the game in: it copies game/ and screenshots/ to /output and
 // writes /output/dossier.json with the vendored make.fun library, unchanged.
 //

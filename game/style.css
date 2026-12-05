@@ -46,6 +46,30 @@ body {
 .panel ol { margin: 6px 0 6px 20px; padding: 0; }
 .twist { border-color: var(--ember); box-shadow: 0 0 0 1px rgba(255,122,60,.25), 0 6px 24px rgba(0,0,0,.35); }
 
+/* How-to layout: two columns on a wide desktop, stacked on a narrow one. */
+.howto-grid { display: grid; grid-template-columns: 1fr; gap: 0 18px; }
+@media (min-width: 1000px) { .howto-grid { grid-template-columns: 1fr 1fr; } }
+.howto-col { display: flex; flex-direction: column; }
+.howto-col .panel { flex: 1; }
+
+.example-chain { font-size: 21px; letter-spacing: 1px; color: var(--muted); margin: 6px 0 8px; }
+.example-chain b { color: var(--amber); }
+.card-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--panel-edge); border-radius: 999px;
+  padding: 3px 12px 3px 4px; font-size: 14px; color: var(--ink); background: rgba(13,10,8,.5);
+}
+.chip b {
+  color: #231407; background: var(--ember); border-radius: 999px;
+  padding: 1px 9px; font-size: 14px;
+}
+.chip.cat-len b { background: var(--amber); }
+.chip.cat-has b { background: #4fd8e8; }
+.chip.cat-no b { background: var(--bad); color: #2b0d0a; }
+.chip.cat-end b { background: var(--good); color: #0f2b0d; }
+.chip.cat-shape b { background: #c99aff; color: #24103d; }
+
 .big-btn {
   display: block; margin: 22px auto 0; padding: 14px 34px; font-size: 21px; font-family: inherit;
   color: #231407; background: linear-gradient(180deg, var(--amber), var(--ember));
@@ -64,6 +88,7 @@ body {
 .hud-value { display: block; font-size: 30px; font-weight: bold; color: var(--amber); }
 .timer-track { height: 12px; background: #0d0a08; border: 1px solid var(--panel-edge); border-radius: 6px; margin: 12px 0 16px; overflow: hidden; }
 #timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg, var(--ember), var(--amber)); transition: width .2s linear; }
+#timer-bar.low { background: linear-gradient(90deg, #ff3b2f, var(--bad)); }
 
 .quest {
   background: linear-gradient(180deg, #3d2c14, #2e2118);
@@ -79,11 +104,21 @@ body {
 .quest-word { display: block; font-size: 38px; font-weight: bold; letter-spacing: 4px; color: var(--amber); margin-top: 2px; text-shadow: 0 0 18px rgba(255,122,60,.45); }
 .quest-hint { display: block; font-size: 16px; color: var(--ink); margin-top: 2px; }
 .quest.ready .quest-hint { color: #ffe08a; font-weight: bold; }
-.quest-count { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
+.quest-count { font-size: 13px; color: var(--muted); letter-spacing: 1px; }
+.heat-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 6px; }
+.heat-pips { display: inline-flex; gap: 4px; }
+.heat-pips .pip {
+  width: 26px; height: 9px; border-radius: 3px;
+  background: #17100a; border: 1px solid var(--panel-edge);
+}
+.heat-pips .pip.lit {
+  background: linear-gradient(90deg, var(--ember), var(--amber));
+  border-color: var(--amber); box-shadow: 0 0 8px rgba(255,122,60,.55);
+}
 
-.chain-wrap { position: relative; }
+.chain-wrap { position: relative; padding-top: 40px; }
 .popup {
-  position: absolute; right: 6px; top: -42px; z-index: 3;
+  position: absolute; right: 6px; top: 0; z-index: 3;
   font-size: 25px; font-weight: bold; color: var(--good);
   background: rgba(13,10,8,.94); border: 2px solid var(--panel-edge);
   border-radius: 999px; padding: 2px 14px;
@@ -124,6 +159,25 @@ body.shot .popup.float { animation: none; opacity: 1; transform: translateY(-6px
 .card.cat-no { border-color: var(--bad); } .card.cat-no .card-icon { background: var(--bad); color: #2b0d0a; }
 .card.cat-end { border-color: var(--good); } .card.cat-end .card-icon { background: var(--good); color: #0f2b0d; }
 .card.cat-shape { border-color: #c99aff; } .card.cat-shape .card-icon { background: #c99aff; color: #24103d; }
+
+/* The next card, previewed at the right of the card in play: plan ahead. */
+.card-next {
+  flex: 0 0 auto; text-align: left;
+  border: 2px dashed var(--panel-edge); border-radius: 10px;
+  padding: 7px 12px; background: rgba(13,10,8,.55);
+}
+.card-next-label { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.card-next-main { display: flex; align-items: center; gap: 9px; margin-top: 3px; }
+.card-next-icon {
+  font-size: 20px; font-weight: bold; color: #231407; background: var(--ember);
+  border-radius: 7px; padding: 2px 8px; box-shadow: 0 2px 0 rgba(0,0,0,.45);
+}
+.card-next-text { font-size: 17px; font-weight: bold; color: var(--ink); }
+.card-next.cat-len { border-color: rgba(255,180,84,.6); } .card-next.cat-len .card-next-icon { background: var(--amber); }
+.card-next.cat-has { border-color: rgba(79,216,232,.6); } .card-next.cat-has .card-next-icon { background: #4fd8e8; }
+.card-next.cat-no { border-color: rgba(255,107,94,.6); } .card-next.cat-no .card-next-icon { background: var(--bad); color: #2b0d0a; }
+.card-next.cat-end { border-color: rgba(143,227,136,.6); } .card-next.cat-end .card-next-icon { background: var(--good); color: #0f2b0d; }
+.card-next.cat-shape { border-color: rgba(201,154,255,.6); } .card-next.cat-shape .card-next-icon { background: #c99aff; color: #24103d; }
 
 .rules-strip {
   text-align: center; color: var(--muted); font-size: 15px; line-height: 1.45;
@@ -168,5 +222,76 @@ body.shot .popup.float { animation: none; opacity: 1; transform: translateY(-6px
 .recap-title { text-align: center; color: var(--amber); letter-spacing: 1px; }
 .chain.recap { justify-content: center; }
 
+.next-rank { max-width: 560px; margin: 0 auto 18px; text-align: center; }
+.next-rank-text { display: block; font-size: 16px; color: var(--muted); margin-bottom: 7px; }
+.rank-track { height: 12px; background: #0d0a08; border: 1px solid var(--panel-edge); border-radius: 6px; overflow: hidden; }
+#rank-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--ember), var(--amber)); }
+
 @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
 .shake { animation: shake .25s ease-in-out 2; }
+
+/* Wide desktop: the game is built for desktop Chrome, so at 1000px and up
+   everything scales up — bigger type, wider board, no dead margins. */
+@media (min-width: 1000px) {
+  #app { max-width: 1180px; padding: 12px 24px 14px; }
+
+  .logo { font-size: 52px; }
+  .logo.small { font-size: 64px; }
+  .tagline { font-size: 19px; max-width: 980px; margin-bottom: 8px; }
+  .brand { font-size: 28px; margin-bottom: 6px; }
+
+  .panel { padding: 12px 20px; margin: 6px 0; }
+  .panel h2 { font-size: 22px; }
+  .panel p, .panel li { font-size: 17px; line-height: 1.5; }
+  .example-chain { font-size: 22px; }
+  .chip { font-size: 15px; }
+  .chip b { font-size: 15px; }
+  .big-btn { font-size: 22px; padding: 13px 36px; margin-top: 10px; }
+
+  .hud-box { padding: 8px 6px; }
+  .hud-label { font-size: 13px; }
+  .hud-value { font-size: 34px; }
+  .timer-track { height: 14px; margin: 8px 0 10px; }
+
+  .quest { padding: 10px 20px; margin-bottom: 10px; }
+  .quest-label { font-size: 13px; }
+  .quest-word { font-size: 42px; }
+  .quest-hint { font-size: 18px; }
+  .quest-count { font-size: 15px; }
+  .heat-pips .pip { width: 34px; height: 11px; }
+
+  .card { padding: 10px 20px; margin-bottom: 4px; }
+  .card-icon { min-width: 80px; font-size: 36px; padding: 8px 10px; }
+  .card-label { font-size: 13px; }
+  .card-text { font-size: 34px; }
+  .card-next { padding: 8px 13px; }
+  .card-next-label { font-size: 11px; }
+  .card-next-icon { font-size: 23px; padding: 3px 9px; }
+  .card-next-text { font-size: 19px; }
+
+  .chain-wrap { padding-top: 48px; }
+  .popup { font-size: 27px; }
+  .popup.quest { font-size: 33px; }
+  .chain { min-height: 54px; margin: 5px 0 9px; gap: 7px; }
+  .chain .tile { font-size: 24px; padding: 9px 13px; }
+  .chain .arrow { font-size: 20px; }
+
+  .prompt { font-size: 22px; margin: 0 0 6px; }
+  .prompt b { font-size: 28px; }
+  #word-input { flex-basis: 470px; font-size: 28px; padding: 10px 16px; }
+  .feedback { font-size: 20px; min-height: 30px; margin-top: 8px; }
+  .rules-strip { font-size: 16px; margin-top: 9px; padding-top: 8px; max-width: 1040px; }
+
+  #screen-end { padding-top: 30px; }
+  .rank-title { font-size: 32px; margin-bottom: 16px; }
+  .stats { gap: 16px; margin-bottom: 22px; }
+  .stat { min-width: 176px; padding: 15px 20px; }
+  .stat-label { font-size: 13px; }
+  .stat-value { font-size: 40px; }
+  .next-rank { margin-bottom: 26px; max-width: 660px; }
+  .next-rank-text { font-size: 19px; }
+  .rank-track { height: 14px; }
+  .recap-title { font-size: 25px; margin: 14px 0 10px; }
+  .chain.recap { margin-bottom: 18px; }
+  .chain.recap .tile { font-size: 25px; padding: 9px 14px; }
+}

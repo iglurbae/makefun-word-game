@@ -1,8 +1,10 @@
 // render.js — draws the three screens (how-to, play, end) from game state:
-// the HUD, the quest card (with a "ready" glow when the quest word can be
-// played), the constraint card, the chain tiles, floating score popups, and
-// the end-of-round verdict with quests, ore and best word.
-import { RARE_LETTERS, ROUND_SECONDS, cardPoints, longestWord, nextLetter, questReady, rankTitle } from "./state.js";
+// the HUD and timer, the quest card (with a "ready" glow when the quest word
+// can be played) and forge-heat meter, the constraint card in play with the
+// next card previewed beside it, the chain tiles, floating score popups with
+// the score broken down in the open, and the end-of-round verdict with rank
+// progress, quests, ore and best word.
+import { HEAT_LEVELS, RARE_LETTERS, ROUND_SECONDS, cardPoints, heatLevel, heatPips, longestWord, nextLetter, nextRank, questReady, rankTitle } from "./state.js";
 
 const el = (id) => document.getElementById(id);
 
@@ -54,7 +56,27 @@ function renderQuest(state) {
   el("quest-hint").textContent = ready
     ? "The chain ends on its letter — play it now for +50 pts, +8s!"
     : `Steer the chain to a word ending in “${state.quest[0].toUpperCase()}”, then play it: +50 pts, +8s`;
-  el("quest-count").textContent = `Quests done: ${state.questsDone} · Forge heat +${state.questsDone}`;
+  el("quest-count").textContent =
+    `Quests done: ${state.questsDone} · Forge heat: ${heatLevel(state)} — cards pay +${cardPoints(state)}`;
+  // Heat meter: one pip per heat level, lit as quests are completed.
+  const pips = el("heat-pips");
+  pips.textContent = "";
+  for (let i = 0; i < HEAT_LEVELS.length; i++) {
+    const pip = document.createElement("span");
+    pip.className = "pip" + (i < heatPips(state) ? " lit" : "");
+    pips.appendChild(pip);
+  }
+}
+
+// The score of one word, broken down in the open:
+// "zebra: 25 + quest 50 + card 25 + ore 5 = 105 pts".
+export function gainLine(gain) {
+  if (!gain) return "";
+  const parts = [String(gain.base)];
+  if (gain.questPts) parts.push(`quest ${gain.questPts}`);
+  if (gain.cardPts) parts.push(`card ${gain.cardPts}`);
+  if (gain.orePts) parts.push(`ore ${gain.orePts}`);
+  return `${gain.word}: ${parts.join(" + ")} = ${gain.points} pts`;
 }
 
 function renderPopup(state) {
@@ -78,11 +100,16 @@ export function renderPlay(state) {
   el("hud-combo").textContent = `×${state.combo} ${"🔥".repeat(Math.max(1, state.combo - 1))}`;
   el("hud-words").textContent = String(state.chain.length - 1);
   el("hud-time").textContent = formatTime(state.timeLeft);
-  el("timer-bar").style.width = `${Math.min(100, (state.timeLeft / ROUND_SECONDS) * 100)}%`;
+  const bar = el("timer-bar");
+  bar.style.width = `${Math.min(100, (state.timeLeft / ROUND_SECONDS) * 100)}%`;
+  bar.classList.toggle("low", state.timeLeft < 15);
   el("constraint-text").textContent = state.constraint.label;
   el("constraint-reward").textContent = `+${cardPoints(state)} pts, +3s`;
   el("constraint-icon").textContent = state.constraint.icon;
   el("constraint-card").className = `card cat-${state.constraint.cat}`;
+  el("next-icon").textContent = state.nextConstraint.icon;
+  el("next-text").textContent = state.nextConstraint.label;
+  el("card-next").className = `card-next cat-${state.nextConstraint.cat}`;
   el("next-letter").textContent = nextLetter(state).toUpperCase();
   renderQuest(state);
   renderChain(el("chain"), state.chain);
@@ -112,5 +139,10 @@ export function renderEnd(state) {
   el("end-ore").textContent = String(state.oreMined);
   el("end-bestword").textContent =
     state.bestWord.word ? `${state.bestWord.word} (+${state.bestWord.points})` : "—";
+  const next = nextRank(state.score);
+  el("next-rank-text").textContent = next
+    ? `${next.at - state.score} pts to ${next.title} (${next.at}) — one more quest would have done it`
+    : "Top rank reached — the forge bows to you";
+  el("rank-bar").style.width = `${Math.round((next ? next.frac : 1) * 100)}%`;
   renderChain(el("end-chain"), state.chain);
 }

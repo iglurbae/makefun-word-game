@@ -1,8 +1,11 @@
 // state.js — CHAINFORGE rules: the round state, scoring, and word validation.
 // The twist beyond plain chaining: the forge deals a QUEST WORD to steer the
 // chain toward (play it legally for a big bonus), rare letters Q/Z/X/J are
-// "ore" worth extra points, and every quest completed raises the forge HEAT,
-// which makes constraint cards pay more.
+// "ore" worth extra points, every quest completed raises the forge HEAT
+// (Warm → Hot → Blazing → Inferno) so constraint cards pay more, and the
+// NEXT constraint card is always previewed so a player can plan two words
+// ahead. Every word's score is broken down in the open: base length × combo,
+// plus card, ore and quest bonuses.
 import { isWord, randomQuest, randomStarter } from "./words.js";
 import { pickConstraint } from "./constraints.js";
 
@@ -20,6 +23,18 @@ export const RARE_LETTERS = "qzxj";
 // Constraint cards pay more as the forge heats up (one heat per quest done).
 export function cardPoints(state) {
   return CARD_POINTS + 5 * state.questsDone;
+}
+
+// The forge heat ladder: one step per quest completed, capped at Inferno.
+export const HEAT_LEVELS = ["Warm", "Hot", "Blazing", "Inferno"];
+
+export function heatLevel(state) {
+  return HEAT_LEVELS[Math.min(state.questsDone, HEAT_LEVELS.length - 1)];
+}
+
+// How many heat pips are lit (1 at Warm, up to one per level).
+export function heatPips(state) {
+  return Math.min(state.questsDone + 1, HEAT_LEVELS.length);
 }
 
 // Count the rare "ore" letters (Q, Z, X, J) in a word.
@@ -44,6 +59,7 @@ export function createGame(seed) {
   const rng = makeRng(seed);
   const starter = randomStarter(rng);
   const used = new Set([starter]);
+  const constraint = pickConstraint(rng, null);
   return {
     rng,
     chain: [starter],
@@ -58,7 +74,9 @@ export function createGame(seed) {
     lastGain: null,
     quest: randomQuest(rng, used),
     timeLeft: ROUND_SECONDS,
-    constraint: pickConstraint(rng, null),
+    constraint,
+    // The card after this one, always shown: plan two words ahead.
+    nextConstraint: pickConstraint(rng, constraint.id),
     over: false,
   };
 }
@@ -93,11 +111,12 @@ export function submitWord(state, raw) {
   const cardHit = state.constraint.test(word);
   const questHit = word === state.quest;
   const ore = oreIn(word);
-  const points =
-    word.length * state.combo +
-    (cardHit ? cardPoints(state) : 0) +
-    ore * ORE_POINTS_PER_LETTER +
-    (questHit ? QUEST_POINTS : 0);
+  // The score, broken down in the open: length × combo, then each bonus.
+  const base = word.length * state.combo;
+  const cardPts = cardHit ? cardPoints(state) : 0;
+  const orePts = ore * ORE_POINTS_PER_LETTER;
+  const questPts = questHit ? QUEST_POINTS : 0;
+  const points = base + cardPts + orePts + questPts;
   state.score += points;
   state.chain.push(word);
   state.used.add(word);
@@ -110,12 +129,14 @@ export function submitWord(state, raw) {
   if (cardHit) state.cardsHit += 1;
   state.oreMined += ore;
   if (points > state.bestWord.points) state.bestWord = { word, points };
-  state.lastGain = { word, points, cardHit, questHit, ore };
+  state.lastGain = { word, points, base, cardPts, orePts, questPts, cardHit, questHit, ore };
   if (questHit) {
     state.questsDone += 1;
     state.quest = randomQuest(state.rng, state.used);
   }
-  state.constraint = pickConstraint(state.rng, state.constraint.id);
+  // Deal the next turn: the previewed card becomes the card in play.
+  state.constraint = state.nextConstraint;
+  state.nextConstraint = pickConstraint(state.rng, state.constraint.id);
   const reason = questHit
     ? "Quest complete!"
     : cardHit
@@ -135,12 +156,31 @@ export function tick(state, dtSeconds) {
   }
 }
 
+// The rank ladder, best first: [score needed, title].
+const RANKS = [
+  [750, "Lexicon Lord"],
+  [500, "Chainmaster"],
+  [300, "Wordsmith"],
+  [150, "Apprentice Smith"],
+  [0, "Spark"],
+];
+
 export function rankTitle(score) {
-  if (score >= 750) return "Lexicon Lord";
-  if (score >= 500) return "Chainmaster";
-  if (score >= 300) return "Wordsmith";
-  if (score >= 150) return "Apprentice Smith";
+  for (const [at, title] of RANKS) if (score >= at) return title;
   return "Spark";
+}
+
+// The next rank up and how far through the current one the score sits:
+// { title, at, floor, frac } with frac in [0, 1), or null at the top rank.
+export function nextRank(score) {
+  for (let i = RANKS.length - 1; i >= 0; i--) {
+    const [at, title] = RANKS[i];
+    if (score < at) {
+      const floor = i + 1 < RANKS.length ? RANKS[i + 1][0] : 0;
+      return { title, at, floor, frac: (score - floor) / (at - floor) };
+    }
+  }
+  return null;
 }
 
 export function longestWord(state) {

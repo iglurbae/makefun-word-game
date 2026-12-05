@@ -14,25 +14,45 @@
     <h1 class="logo">CHAIN<span>FORGE</span></h1>
     <p class="tagline">Forge a chain of words against the clock. Every word you play must start with the last letter of the word before it.</p>
 
-    <div class="panel rules">
-      <h2>How to play</h2>
-      <ol>
-        <li>The forge gives you a <b>start word</b>. Type a real English word that <b>begins with its last letter</b>, then press <b>Enter</b> (or click <b>Forge</b>).</li>
-        <li>Each good word <b>adds 2 seconds</b> and scores its length × your <b>combo</b>. The combo grows with every good word in a row, up to ×5.</li>
-        <li>A wrong word — not a word, wrong first letter, or one you already used — <b>costs 2 seconds</b> and breaks your combo.</li>
-        <li>The round lasts <b>75 seconds</b>. When the fire dies, your chain is judged: score, longest word, best combo.</li>
-      </ol>
-    </div>
+    <div class="howto-grid">
+      <div class="howto-col">
+        <div class="panel rules">
+          <h2>How to play</h2>
+          <ol>
+            <li>The forge gives you a <b>start word</b>. Type a real English word that <b>begins with its last letter</b>, then press <b>Enter</b> (or click <b>Forge</b>).</li>
+            <li>Each good word scores its <b>length × combo</b> and adds <b>2 seconds</b>. The combo grows to ×5.</li>
+            <li>A wrong word — not a word, wrong first letter, or one you already used — <b>costs 2 seconds</b> and breaks your combo.</li>
+            <li>The round lasts <b>75 seconds</b>. When the fire dies, your chain is judged: score, longest word, best combo.</li>
+          </ol>
+        </div>
 
-    <div class="panel twist">
-      <h2>The twist: quest words, constraint cards &amp; rare ore</h2>
-      <p>The forge always names a <b>quest word</b> — say <b>PIANO</b>. Steer your chain so it ends in <b>P</b>, then play PIANO itself for <b>+50 points and +8 seconds</b>. Every quest you complete raises the <b>forge heat</b>, and hotter forges pay more.</p>
-      <p>Every turn also deals a <b>constraint card</b> — <i>6+ letters</i>, <i>contains K</i>, <i>no letter E</i>, <i>ends in a vowel</i>… Hit it with your word for bonus points (they grow with the heat) and <b>+3 seconds</b>. And the rare letters <b>Q, Z, X, J</b> are <b>ore</b>: every one in your word is worth <b>+5 points</b>. Chasing quests, cards and ore is how chains get long and scores get silly.</p>
-    </div>
+        <div class="panel example">
+          <h2>A chain in the making</h2>
+          <p class="example-chain"><b>Forge</b> → <b>Elephant</b> → <b>Tiger</b> → <b>Rocket</b></p>
+          <p>Forg<b>e</b> ends in <b>E</b>, so <b>E</b>lephant follows; Elephan<b>t</b> → <b>T</b>iger; Tige<b>r</b> → <b>R</b>ocket. Keep the links coming and the combo stays alive.</p>
+          <p>Elephant at ×2 combo scores 8 × 2 = <b>16 pts</b> — longer words and longer streaks pay more.</p>
+        </div>
+      </div>
 
-    <div class="panel controls">
-      <h2>Controls</h2>
-      <p><b>Type</b> a word · <b>Enter</b> or <b>Forge</b> button to play it · <b>Esc</b> clears the input. Mouse works for every button. No account, no network — just you and the dictionary.</p>
+      <div class="howto-col">
+        <div class="panel twist">
+          <h2>The twist: quests, cards &amp; rare ore</h2>
+          <p>The forge always names a <b>quest word</b> — say <b>PIANO</b>. Steer your chain so it ends in <b>P</b>, then play PIANO for <b>+50 points and +8 seconds</b>. Each quest raises the <b>forge heat</b> — Warm, Hot, Blazing, Inferno — and hotter forges pay more.</p>
+          <p>Every turn deals a <b>constraint card</b>, and the <b>next card is always previewed</b> — plan two words ahead. Hit a card for bonus points and <b>+3 seconds</b>. Rare letters <b>Q, Z, X, J</b> are <b>ore</b>: <b>+5 points</b> each. Every score is broken down in the open.</p>
+          <p class="card-chips">
+            <span class="chip cat-len"><b>6+</b> 6+ letters</span>
+            <span class="chip cat-has"><b>K</b> contains K</span>
+            <span class="chip cat-no"><b>ØE</b> no letter E</span>
+            <span class="chip cat-end"><b>→V</b> ends in a vowel</span>
+            <span class="chip cat-shape"><b>AA</b> double letter</span>
+          </p>
+        </div>
+
+        <div class="panel controls">
+          <h2>Controls</h2>
+          <p><b>Type</b> a word · <b>Enter</b> or <b>Forge</b> button to play it · <b>Esc</b> clears the input. Mouse works for every button. No account, no network — just you and the dictionary.</p>
+        </div>
+      </div>
     </div>
 
     <button id="btn-start" class="big-btn">Light the forge</button>
@@ -53,7 +73,7 @@
       <span class="quest-label">⚒ Quest word · play it for +50 pts, +8s</span>
       <span id="quest-word" class="quest-word">—</span>
       <span id="quest-hint" class="quest-hint">—</span>
-      <span id="quest-count" class="quest-count">Quests done: 0 · Forge heat +0</span>
+      <span class="heat-row"><span id="heat-pips" class="heat-pips"></span><span id="quest-count" class="quest-count">Quests done: 0 · Forge heat: Warm — cards pay +15</span></span>
     </div>
 
     <div id="constraint-card" class="card cat-len">
@@ -61,6 +81,10 @@
       <span class="card-body">
         <span class="card-label">Constraint card · <span id="constraint-reward">+15 pts, +3s</span></span>
         <span id="constraint-text" class="card-text">—</span>
+      </span>
+      <span id="card-next" class="card-next cat-has">
+        <span class="card-next-label">Next card</span>
+        <span class="card-next-main"><span id="next-icon" class="card-next-icon">K</span><span id="next-text" class="card-next-text">—</span></span>
       </span>
     </div>
 
@@ -75,7 +99,7 @@
       <button id="btn-forge" class="big-btn">Forge</button>
     </div>
     <p id="feedback" class="feedback" role="status"></p>
-    <p class="rules-strip">Chain: each word starts with the last letter · <b>Quest word</b> +50 pts, +8s · <b>Card</b> = bonus pts +3s · <b>Q Z X J</b> = ore, +5 each · Type + <b>Enter</b> to forge · Wrong word −2s, combo breaks</p>
+    <p class="rules-strip">Chain: each word starts with the last letter · <b>Quest word</b> +50 pts, +8s, raises the heat · <b>Card</b> = bonus pts +3s, <b>next card</b> always shown · <b>Q Z X J</b> = ore, +5 each · Type + <b>Enter</b> to forge · Wrong word −2s, combo breaks</p>
   </section>
 
   <!-- END -->
@@ -91,6 +115,10 @@
       <div class="stat"><span class="stat-label">Quests done</span><span id="end-quests" class="stat-value">0</span></div>
       <div class="stat"><span class="stat-label">Rare ore mined</span><span id="end-ore" class="stat-value">0</span></div>
       <div class="stat"><span class="stat-label">Best word</span><span id="end-bestword" class="stat-value">—</span></div>
+    </div>
+    <div class="next-rank">
+      <span id="next-rank-text" class="next-rank-text">—</span>
+      <div class="rank-track"><div id="rank-bar"></div></div>
     </div>
     <h2 class="recap-title">Your chain</h2>
     <div id="end-chain" class="chain recap"></div>
